@@ -34,3 +34,13 @@ What differs from the sibling arms:
 pixi run test         # pca -> knn -> cluster on tests/data, checks the contracts
 pixi run export-env   # regenerate envs/brisc.yml
 ```
+
+## Profiling (optional)
+
+`pca`, `knn` and `cluster` entrypoints have profiled twins, `pca-prof`, `knn-prof` and
+`cluster-prof`, which run the same script under
+[denet](https://github.com/btraven00/denet): `denet --json run pca.py`. denet must be on
+`PATH` in the job's environment. With `--json` the JSONL trace (CPU, memory, threads)
+goes to stdout and the script's own output to stderr; under omnibenchmark both land in
+the job's log. The script runs with the same arguments and writes the same outputs, and
+the exit code is the script's.
