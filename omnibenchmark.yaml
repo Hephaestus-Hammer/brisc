@@ -2,8 +2,11 @@
 
 entrypoints:
   pca: pca.py
+  pca-prof: denet --json run pca.py
   knn: knn.py
+  knn-prof: denet --json run knn.py
   cluster: cluster.py
+  cluster-prof: denet --json run cluster.py
 
 # common code
 # `pixi run -e dev sync` (from this module root) refreshes it.
